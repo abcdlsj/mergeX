@@ -9,6 +9,10 @@ Summary
   5. version timestamp follow the yyyy.MM.dd format
 ```
 
+## 1.1.5 [2026.08.12]
+
+- fix: constrain the popup viewport to prevent unused horizontal space
+
 ## 1.1.4 [2026.07.11]
 
 - feat: enable automatic duplicate-tab protection with per-site rules
