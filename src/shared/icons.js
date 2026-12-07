@@ -1,5 +1,6 @@
 import { createIcon } from 'kubai-icons'
 import Settings from 'kubai-icons/line/icons/settings'
+import AppWindows from 'kubai-icons/line/icons/app-windows'
 import Sort from 'kubai-icons/line/icons/sort'
 import FolderOpen from 'kubai-icons/line/icons/folder-open'
 import Clock from 'kubai-icons/line/icons/clock'
@@ -16,6 +17,7 @@ import Plus from 'kubai-icons/line/icons/plus'
 
 export const KUBAI_ICONS = {
   settings: Settings,
+  'app-windows': AppWindows,
   sort: Sort,
   'folder-open': FolderOpen,
   clock: Clock,

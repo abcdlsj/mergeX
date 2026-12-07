@@ -1,42 +1,39 @@
 #!/bin/bash
+set -euo pipefail
 
-# Script to convert SVG to PNG in various sizes using sips (macOS built-in tool)
-# Usage: ./convert_svg_to_png.sh
+# Convert public/icons/logo.svg to crisp PNGs and ICO for extension toolbar & store.
+# Prefers rsvg-convert for pixel-accurate vector rasterization, falls back to sips.
 
-# Source SVG file
 SOURCE_SVG="public/icons/logo.svg"
 
-# Check if source file exists
 if [ ! -f "$SOURCE_SVG" ]; then
   echo "Error: Source SVG file $SOURCE_SVG not found!"
   exit 1
 fi
 
-# Create output directory if it doesn't exist
 mkdir -p public/img
 
-# Define sizes to convert
 SIZES=(16 32 34 48 128)
 
-# Convert SVG to PNG for each size
 for SIZE in "${SIZES[@]}"; do
   OUTPUT_PNG="public/img/logo-${SIZE}.png"
-  echo "Converting to ${SIZE}x${SIZE}..."
-  
-  # First convert SVG to a temporary PNG
-  sips -s format png "$SOURCE_SVG" --out temp.png
-  
-  # Then resize the temporary PNG to the desired size
-  sips -z "$SIZE" "$SIZE" temp.png --out "$OUTPUT_PNG"
-  
-  if [ $? -eq 0 ]; then
-    echo "Created $OUTPUT_PNG"
+  echo "Rendering ${SIZE}x${SIZE} -> $OUTPUT_PNG"
+  if command -v rsvg-convert >/dev/null 2>&1; then
+    rsvg-convert -w "$SIZE" -h "$SIZE" "$SOURCE_SVG" -o "$OUTPUT_PNG"
   else
-    echo "Error creating $OUTPUT_PNG"
+    sips -s format png "$SOURCE_SVG" --out temp.png >/dev/null
+    sips -z "$SIZE" "$SIZE" temp.png --out "$OUTPUT_PNG" >/dev/null
+    rm -f temp.png
   fi
 done
 
-# Clean up temporary file
-rm -f temp.png
+if [ -d "src/assets" ]; then
+  cp public/img/logo-128.png src/assets/logo.png
+fi
+
+if command -v magick >/dev/null 2>&1; then
+  magick public/img/logo-16.png public/img/logo-32.png public/img/logo-48.png public/icons/logo.ico
+  echo "Updated public/icons/logo.ico"
+fi
 
 echo "Conversion complete!"

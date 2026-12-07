@@ -197,14 +197,22 @@ const actions = {
   },
 }
 
-const renderWindowCount = (el, tabs) => {
+const renderWindowCount = (el, mergeMetaEl, tabs, windows) => {
+  const winCount = Array.isArray(windows) ? windows.length : 1
   const groups = new Set(
     tabs.map((tab) => tab.groupId).filter((id) => id !== chrome.tabs.TAB_ID_NONE),
   )
   const tabLabel = `${tabs.length} tab${tabs.length === 1 ? '' : 's'}`
-  el.textContent = groups.size
-    ? `${tabLabel} · ${groups.size} group${groups.size === 1 ? '' : 's'}`
-    : tabLabel
+  if (winCount > 1) {
+    el.textContent = `${winCount} win · ${tabLabel}`
+  } else if (groups.size) {
+    el.textContent = `${tabLabel} · ${groups.size} grp`
+  } else {
+    el.textContent = tabLabel
+  }
+  if (mergeMetaEl) {
+    mergeMetaEl.textContent = winCount > 1 ? `${winCount} → 1` : 'Dedupe'
+  }
 }
 
 const render = async () => {
@@ -215,35 +223,65 @@ const render = async () => {
         <div class="brand">
           <img src="/icons/logo.svg" alt="" />
           <span class="brand-name">MergeX</span>
+          <span class="brand-sep" aria-hidden="true">/</span>
           <span class="window-meta" id="windowCount">Checking…</span>
         </div>
         <button class="icon-button" id="settingsButton" type="button" data-kubai-trigger aria-label="Open preferences" title="Preferences">
-          <i class="ki" data-ki="settings" data-size="16" data-color="var(--icon-tone)"></i>
+          <i class="ki" data-ki="settings" data-size="15" data-color="currentColor"></i>
         </button>
       </header>
 
-      <button class="primary-action" type="button" data-action="merge" data-kubai-trigger>
-        <span class="cta-text">
-          <strong>Merge all windows</strong>
-          <small>Bring tabs here &amp; remove duplicates</small>
-        </span>
-        <span class="arrow-badge" aria-hidden="true">
-          <i class="ki" data-ki="arrow-up-right" data-size="15" data-stroke="2"></i>
-        </span>
-      </button>
+      <div class="primary-zone">
+        <button class="primary-action" type="button" data-action="merge" data-kubai-trigger>
+          <span class="primary-left">
+            <i class="ki" data-ki="app-windows" data-size="15" data-stroke="1.9" data-color="currentColor"></i>
+            <strong>Merge all windows</strong>
+          </span>
+          <span class="primary-meta" id="mergeMeta">Dedupe</span>
+        </button>
+      </div>
 
-      <section class="site-card" id="currentSiteSection" aria-label="Current site duplicate rules">
+      <section class="tools" aria-label="Quick tidy">
+        <p class="section-title">Quick tidy</p>
+        <div class="cmd-list">
+          <button class="cmd-row" type="button" data-action="sort" data-kubai-trigger>
+            <span class="cmd-main">
+              <span class="cmd-icon"><i class="ki" data-ki="sort" data-size="15" data-color="currentColor"></i></span>
+              <span class="cmd-label">Sort tabs</span>
+            </span>
+            <span class="cmd-hint">By website</span>
+          </button>
+          <button class="cmd-row" type="button" data-action="domain" data-kubai-trigger>
+            <span class="cmd-main">
+              <span class="cmd-icon"><i class="ki" data-ki="folder-open" data-size="15" data-color="currentColor"></i></span>
+              <span class="cmd-label">Group by site</span>
+            </span>
+            <span class="cmd-hint">Same domain</span>
+          </button>
+          <button class="cmd-row" type="button" data-action="age" data-kubai-trigger>
+            <span class="cmd-main">
+              <span class="cmd-icon"><i class="ki" data-ki="clock" data-size="15" data-color="currentColor"></i></span>
+              <span class="cmd-label">Set older aside</span>
+            </span>
+            <span class="cmd-hint">Idle &gt; 24h</span>
+          </button>
+          <button class="cmd-row" type="button" data-action="ungroup" data-kubai-trigger>
+            <span class="cmd-main">
+              <span class="cmd-icon"><i class="ki" data-ki="ungroup" data-size="15" data-color="currentColor"></i></span>
+              <span class="cmd-label">Clear groups</span>
+            </span>
+            <span class="cmd-hint">Flatten</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="site-section" id="currentSiteSection" aria-label="Current site duplicate rules">
         <div class="site-top">
           <div class="site-host">
-            <span class="site-icon" id="siteIcon" aria-hidden="true"></span>
+            <span class="site-dot" aria-hidden="true"></span>
             <code class="host-code" id="currentDomain">—</code>
           </div>
           <div class="site-actions" id="siteActions"></div>
-        </div>
-
-        <div class="paused-banner" id="pausedBanner" hidden>
-          <span id="pausedText">Duplicate guard paused on this site</span>
-          <code id="pausedTag">EXCLUDED</code>
         </div>
 
         <div class="rule-chips">
@@ -260,31 +298,9 @@ const render = async () => {
         </div>
       </section>
 
-      <section class="tools" aria-label="Quick tidy">
-        <p class="section-title">Quick tidy</p>
-        <div class="tidy-grid">
-          <button class="tidy-tile" type="button" data-action="sort" data-kubai-trigger>
-            <span class="tidy-icon"><i class="ki" data-ki="sort" data-size="16" data-color="var(--icon-tone)"></i></span>
-            <span class="tidy-copy"><strong>Sort tabs</strong><small>Order by site</small></span>
-          </button>
-          <button class="tidy-tile" type="button" data-action="domain" data-kubai-trigger>
-            <span class="tidy-icon"><i class="ki" data-ki="folder-open" data-size="16" data-color="var(--icon-tone)"></i></span>
-            <span class="tidy-copy"><strong>Group by site</strong><small>Same domain</small></span>
-          </button>
-          <button class="tidy-tile" type="button" data-action="age" data-kubai-trigger>
-            <span class="tidy-icon"><i class="ki" data-ki="clock" data-size="16" data-color="var(--icon-tone)"></i></span>
-            <span class="tidy-copy"><strong>Set older aside</strong><small>Idle &gt; 24h</small></span>
-          </button>
-          <button class="tidy-tile" type="button" data-action="ungroup" data-kubai-trigger>
-            <span class="tidy-icon"><i class="ki" data-ki="ungroup" data-size="16" data-color="var(--icon-tone)"></i></span>
-            <span class="tidy-copy"><strong>Clear groups</strong><small>Flatten strip</small></span>
-          </button>
-        </div>
-      </section>
-
       <footer class="popup-footer">
         <span class="footer-status">
-          <i class="ki" data-ki="shield-check" data-size="14" data-trigger="none" data-color="var(--icon-tone-muted)"></i>
+          <i class="ki" data-ki="shield-check" data-size="13" data-trigger="none" data-color="currentColor"></i>
           <span>Auto-dedupe active</span>
         </span>
         <span class="mono" id="guardStats"></span>
@@ -309,14 +325,16 @@ const render = async () => {
     }
   }
 
-  const [{ duplicateStats = {} }, tabs, { siteSettings = [] }] = await Promise.all([
+  const [{ duplicateStats = {} }, tabs, windows, { siteSettings = [] }] = await Promise.all([
     chrome.storage.local.get('duplicateStats'),
     chrome.tabs.query({ currentWindow: true }),
+    chrome.windows.getAll({ windowTypes: ['normal'] }).catch(() => []),
     chrome.storage.sync.get('siteSettings'),
   ])
 
   const windowCountEl = document.getElementById('windowCount')
-  renderWindowCount(windowCountEl, tabs)
+  const mergeMetaEl = document.getElementById('mergeMeta')
+  renderWindowCount(windowCountEl, mergeMetaEl, tabs, windows)
 
   if (duplicateStats.count) {
     document.getElementById('guardStats').textContent = `${duplicateStats.count} guarded`
@@ -325,11 +343,7 @@ const render = async () => {
   const activeTab = tabs.find((tab) => tab.active)
   const currentDomain = getRuleDomain(activeTab?.url)
   const currentSiteSection = document.getElementById('currentSiteSection')
-  const siteIconEl = document.getElementById('siteIcon')
   const siteActionsEl = document.getElementById('siteActions')
-  const pausedBannerEl = document.getElementById('pausedBanner')
-  const pausedTextEl = document.getElementById('pausedText')
-  const pausedTagEl = document.getElementById('pausedTag')
   const queryCheckbox = document.getElementById('siteIgnoreQuery')
   const hashCheckbox = document.getElementById('siteIgnoreHash')
   const chipQuery = document.getElementById('chipQuery')
@@ -354,10 +368,6 @@ const render = async () => {
     domainEl.textContent = currentDomain
     domainEl.title = currentDomain
 
-    siteIconEl.innerHTML = isPaused
-      ? `<i class="ki" data-ki="shield-alert" data-size="16" data-trigger="none" data-color="var(--warn-icon)"></i>`
-      : `<i class="ki" data-ki="globe" data-size="16" data-trigger="none" data-color="var(--icon-tone-muted)"></i>`
-
     queryCheckbox.checked = !!currentRule?.ignoreQuery
     hashCheckbox.checked = !!currentRule?.ignoreHash
     queryCheckbox.disabled = isPaused
@@ -369,29 +379,24 @@ const render = async () => {
     chipHash.classList.toggle('is-muted', isPaused)
 
     if (isPaused) {
-      pausedBannerEl.hidden = false
-      if (currentRule?.disabled) {
-        pausedTextEl.textContent = 'Duplicate guard paused on this site'
-        pausedTagEl.textContent = 'EXCLUDED'
-      } else {
-        pausedTextEl.textContent = `Paused until ${formatTime(currentRule.disabledUntil)}`
-        pausedTagEl.textContent = 'SNOOZED'
-      }
+      const statusText = currentRule?.disabled
+        ? 'Excluded'
+        : `Until ${formatTime(currentRule.disabledUntil)}`
       siteActionsEl.innerHTML = `
+        <span class="paused-tag">${statusText}</span>
         <button class="mini-btn resume" type="button" data-site-action="resume" data-kubai-trigger>
-          <i class="ki" data-ki="play" data-size="11" data-stroke="2"></i>
+          <i class="ki" data-ki="play" data-size="10" data-stroke="2" data-color="currentColor"></i>
           <span>Resume</span>
         </button>
       `
     } else {
-      pausedBannerEl.hidden = true
       siteActionsEl.innerHTML = `
         <button class="mini-btn" type="button" data-site-action="snooze" data-kubai-trigger title="Snooze duplicate guard on ${currentDomain} for 30 minutes">
-          <i class="ki" data-ki="moon" data-size="11" data-stroke="2"></i>
-          <span>Snooze 30m</span>
+          <i class="ki" data-ki="moon" data-size="10" data-stroke="2" data-color="currentColor"></i>
+          <span>30m</span>
         </button>
         <button class="mini-btn" type="button" data-site-action="pause" data-kubai-trigger title="Pause duplicate guard on ${currentDomain}">
-          <i class="ki" data-ki="pause" data-size="11" data-stroke="2"></i>
+          <i class="ki" data-ki="pause" data-size="10" data-stroke="2" data-color="currentColor"></i>
           <span>Pause</span>
         </button>
       `
@@ -496,8 +501,11 @@ const render = async () => {
       const result = await action()
       showToast(result.message, false, 2400)
       await setBadge(result.count || '✓')
-      const updatedTabs = await chrome.tabs.query({ currentWindow: true })
-      renderWindowCount(windowCountEl, updatedTabs)
+      const [updatedTabs, updatedWindows] = await Promise.all([
+        chrome.tabs.query({ currentWindow: true }),
+        chrome.windows.getAll({ windowTypes: ['normal'] }).catch(() => []),
+      ])
+      renderWindowCount(windowCountEl, mergeMetaEl, updatedTabs, updatedWindows)
     } catch (error) {
       console.error(`[MergeX] ${button.dataset.action} failed`, error)
       showToast('That did not work. Please try again.', true, 2600)
