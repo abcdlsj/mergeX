@@ -1,41 +1,93 @@
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('/fonts/geist-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('/fonts/geist-mono-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url('/fonts/space-grotesk-latin.woff2') format('woff2');
+}
+
 :root {
   color-scheme: light dark;
-  --canvas: #f5f5f3;
+  --bg: #f6f6f2;
   --surface: #ffffff;
-  --surface-hover: #f0f0ed;
-  --ink: #161616;
-  --ink-soft: #626262;
-  --ink-faint: #929292;
-  --line: #dededb;
-  --line-strong: #bdbdb8;
+  --surface-2: #efefea;
+  --surface-hover: #eaeae4;
+  --border: rgba(20, 20, 19, 0.09);
+  --border-strong: rgba(20, 20, 19, 0.16);
+  --text: #141413;
+  --text-2: #5c5c56;
+  --text-3: #8c8c85;
   --accent: #1d5cff;
-  --accent-hover: #164bd6;
-  --accent-soft: #e8efff;
+  --accent-hover: #154de0;
+  --accent-soft: rgba(29, 92, 255, 0.09);
+  --accent-border: rgba(29, 92, 255, 0.34);
+  --guard: #16a34a;
+  --guard-bg: rgba(22, 163, 74, 0.1);
+  --warn: #c2650a;
+  --warn-bg: #fff7eb;
+  --warn-border: rgba(217, 119, 6, 0.35);
+  --warn-soft: rgba(217, 119, 6, 0.1);
   --danger: #c13f35;
-  --danger-soft: #fff0ee;
-  --focus: rgba(29, 92, 255, 0.25);
-  --radius-sm: 5px;
-  --radius-md: 8px;
-  --font-ui: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB', sans-serif;
-  --font-mono: 'SFMono-Regular', 'Roboto Mono', Consolas, monospace;
+  --danger-soft: rgba(193, 63, 53, 0.1);
+  --focus: rgba(29, 92, 255, 0.28);
+  --cta-bg: linear-gradient(180deg, #2764ff 0%, #1752eb 100%);
+  --cta-bg-hover: linear-gradient(180deg, #2f6bff 0%, #1449d6 100%);
+  --cta-shadow: 0 6px 16px rgba(29, 92, 255, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  --resume-bg: #141413;
+  --resume-text: #ffffff;
+  --radius-sm: 7px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --font-display: 'Space Grotesk', 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-ui: 'Geist', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+  --font-mono: 'Geist Mono', 'SFMono-Regular', Consolas, monospace;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --canvas: #171717;
-    --surface: #202020;
-    --surface-hover: #2a2a2a;
-    --ink: #f3f3f1;
-    --ink-soft: #aaaaa5;
-    --ink-faint: #777773;
-    --line: #363634;
-    --line-strong: #53534f;
-    --accent: #5f8cff;
-    --accent-hover: #7aa0ff;
-    --accent-soft: #1c2c52;
+    --bg: #121211;
+    --surface: #1b1b19;
+    --surface-2: #242421;
+    --surface-hover: #2c2c28;
+    --border: rgba(255, 255, 255, 0.09);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --text: #f5f5f2;
+    --text-2: #a0a098;
+    --text-3: #6c6c66;
+    --accent: #3b6bff;
+    --accent-hover: #5380ff;
+    --accent-soft: rgba(59, 107, 255, 0.16);
+    --accent-border: rgba(59, 107, 255, 0.45);
+    --guard: #34d399;
+    --guard-bg: rgba(52, 211, 153, 0.12);
+    --warn: #f59e0b;
+    --warn-bg: rgba(245, 158, 11, 0.11);
+    --warn-border: rgba(245, 158, 11, 0.36);
+    --warn-soft: rgba(245, 158, 11, 0.14);
     --danger: #f0786e;
-    --danger-soft: #422725;
-    --focus: rgba(95, 140, 255, 0.3);
+    --danger-soft: rgba(240, 120, 110, 0.14);
+    --focus: rgba(59, 107, 255, 0.34);
+    --cta-bg: linear-gradient(180deg, #2b5ff0 0%, #204ed6 100%);
+    --cta-bg-hover: linear-gradient(180deg, #3568f5 0%, #2555e0 100%);
+    --cta-shadow: 0 8px 20px rgba(20, 62, 195, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    --resume-bg: #f5f5f2;
+    --resume-text: #141413;
   }
 }
 
@@ -44,7 +96,7 @@
 }
 
 html {
-  background: var(--canvas);
+  background: var(--bg);
 }
 
 body,
@@ -55,8 +107,8 @@ input {
 
 body {
   margin: 0;
-  color: var(--ink);
-  background: var(--canvas);
+  color: var(--text);
+  background: var(--bg);
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
 }
@@ -68,19 +120,31 @@ input {
 
 button:focus-visible,
 input:focus-visible {
-  outline: 3px solid var(--focus);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
 .icon {
-  width: 18px;
-  height: 18px;
+  width: 15px;
+  height: 15px;
   display: block;
   fill: none;
   stroke: currentColor;
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 1.8;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

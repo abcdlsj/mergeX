@@ -32,23 +32,28 @@ document.addEventListener('DOMContentLoaded', async () => {
   app.innerHTML = `
     <header class="app-header">
       <div class="brand"><img src="/icons/logo.svg" alt="" /><strong>MergeX</strong><span>Preferences</span></div>
-      <span class="build-label">TAB UTILITY</span>
+      <span class="build-label">Tab Utility</span>
     </header>
 
     <main class="settings-shell">
       <header class="page-heading">
-        <p class="kicker">SETTINGS</p>
+        <p class="kicker">Settings</p>
         <h1>Preferences</h1>
-        <p>Duplicate tabs are handled automatically. Most people never need to change anything here.</p>
+        <p>Duplicate tabs are handled automatically. Add per-site rules below when a website needs custom matching or temporary exclusion.</p>
       </header>
 
       <section class="setting-section">
         <header class="section-label"><span>01</span><h2>Protection</h2></header>
         <div class="section-body">
-          <div class="status-line">
-            <span class="status-dot" aria-hidden="true"></span>
-            <div><strong>Active in every window</strong><p>Opening an address that already exists takes you back to the original tab.</p></div>
-            <span class="always-label">AUTOMATIC</span>
+          <div class="status-card">
+            <div class="status-main">
+              <span class="status-dot" aria-hidden="true"></span>
+              <div>
+                <strong>Active in every window</strong>
+                <p>Opening an address that already exists takes you back to the original tab.</p>
+              </div>
+            </div>
+            <span class="guard-badge">AUTOMATIC</span>
           </div>
         </div>
       </section>
@@ -57,7 +62,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         <header class="section-label"><span>02</span><h2>Site rules</h2></header>
         <div class="section-body rules-section">
           <div class="section-intro">
-            <p>Add an exception only when a site treats tracking parameters or page anchors as the same page.</p>
+            <p>Add an exception when a site treats query parameters or anchors as the same page, or pause duplicate protection on specific domains.</p>
             <span id="ruleCount" class="rule-count"></span>
           </div>
 
@@ -84,38 +89,41 @@ document.addEventListener('DOMContentLoaded', async () => {
   const list = document.getElementById('ruleList')
   const count = document.getElementById('ruleCount')
   const toast = document.getElementById('toast')
+  let toastTimer
 
   const showToast = (message) => {
+    clearTimeout(toastTimer)
     toast.textContent = message
     toast.classList.add('is-visible')
-    setTimeout(() => toast.classList.remove('is-visible'), 2200)
+    toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2200)
   }
 
   const renderRules = () => {
     count.textContent = `${rules.length} ${rules.length === 1 ? 'rule' : 'rules'}`
     if (!rules.length) {
-      list.innerHTML = `<div class="empty-state"><span>01</span><div><strong>No exceptions yet</strong><p>That is a good thing. The default behavior fits most websites.</p></div></div>`
+      list.innerHTML = `<div class="empty-state"><span>00</span><div><strong>No exceptions yet</strong><p>The default duplicate protection fits most websites.</p></div></div>`
       return
     }
     list.innerHTML = rules
       .map((rule, index) => {
         const snoozed = typeof rule.disabledUntil === 'number' && rule.disabledUntil > Date.now()
+        const isPaused = !!rule.disabled || snoozed
         const state = rule.disabled
           ? 'Paused'
           : snoozed
             ? `Paused until ${new Date(rule.disabledUntil).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`
             : 'Active'
         return `
-        <article class="rule-item" data-index="${index}">
+        <article class="rule-item ${isPaused ? 'is-paused' : ''}" data-index="${index}">
           <div class="rule-main">
-            <div class="rule-title"><code>${escapeHtml(rule.domain)}</code><span class="rule-state ${rule.disabled || snoozed ? 'is-paused' : ''}">${state}</span></div>
+            <div class="rule-title"><code>${escapeHtml(rule.domain)}</code><span class="rule-state ${isPaused ? 'is-paused' : ''}">${state}</span></div>
             <div class="rule-toggles">
               <label><input type="checkbox" data-field="ignoreQuery" ${rule.ignoreQuery ? 'checked' : ''} /> Ignore parameters</label>
               <label><input type="checkbox" data-field="ignoreHash" ${rule.ignoreHash ? 'checked' : ''} /> Ignore anchors</label>
             </div>
           </div>
           <div class="rule-actions">
-            <button type="button" data-action="pause">${rule.disabled ? 'Resume' : 'Pause'}</button>
+            <button type="button" class="${isPaused ? 'is-resume' : ''}" data-action="pause">${isPaused ? 'Resume' : 'Pause'}</button>
             <button class="remove" type="button" data-action="remove" aria-label="Remove ${escapeHtml(rule.domain)}">Remove</button>
           </div>
         </article>`
@@ -124,6 +132,13 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   renderRules()
+
+  chrome.storage.onChanged?.addListener((changes, areaName) => {
+    if (areaName === 'sync' && changes.siteSettings) {
+      rules = Array.isArray(changes.siteSettings.newValue) ? changes.siteSettings.newValue : []
+      renderRules()
+    }
+  })
 
   document.getElementById('ruleForm').addEventListener('submit', async (event) => {
     event.preventDefault()
@@ -173,11 +188,14 @@ document.addEventListener('DOMContentLoaded', async () => {
       renderRules()
       showToast(`${removed.domain} removed`)
     } else if (button.dataset.action === 'pause') {
-      rules[index] = { ...rules[index], disabled: !rules[index].disabled }
+      const snoozed =
+        typeof rules[index].disabledUntil === 'number' && rules[index].disabledUntil > Date.now()
+      const currentlyPaused = !!rules[index].disabled || snoozed
+      rules[index] = { ...rules[index], disabled: !currentlyPaused }
       delete rules[index].disabledUntil
       await saveRules(rules)
       renderRules()
-      showToast(rules[index].disabled ? 'Protection paused for this site' : 'Protection resumed')
+      showToast(currentlyPaused ? 'Protection resumed' : 'Protection paused for this site')
     }
   })
 })

@@ -1,6 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <rect width="128" height="128" rx="25" fill="#1D5CFF"/>
-  <path d="M31 34h16c10 0 17 8 17 18v40" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
-  <path d="M97 34H81c-10 0-17 8-17 18" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
-  <path d="m48 78 16 16 16-16" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bgB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EFEFE9"/>
+    </linearGradient>
+    <linearGradient id="tabFrontB" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2E6BFF"/>
+      <stop offset="100%" stop-color="#154AE0"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="124" height="124" rx="28" fill="url(#bgB)" stroke="#D4D4CC" stroke-width="3"/>
+  <rect x="22" y="24" width="60" height="44" rx="11" fill="#D5D5CE"/>
+  <rect x="34" y="40" width="60" height="46" rx="11" fill="#181817"/>
+  <rect x="46" y="56" width="60" height="48" rx="12" fill="url(#tabFrontB)"/>
+  <rect x="58" y="68" width="22" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+  <circle cx="91" cy="71" r="3.5" fill="#6EE7B7"/>
 </svg>
