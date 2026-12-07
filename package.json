@@ -1,7 +1,7 @@
 {
   "name": "mergex",
   "displayName": "MergeX",
-  "version": "1.1.5",
+  "version": "1.2.0",
   "author": "abcdlsj",
   "description": "Quiet tab housekeeping with automatic duplicate protection",
   "type": "module",

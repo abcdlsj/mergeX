@@ -9,6 +9,13 @@ Summary
   5. version timestamp follow the yyyy.MM.dd format
 ```
 
+## 1.2.0 [2026.12.07]
+
+- feat: redesign extension icon (Folded Tabs), popup v2, and settings UI
+- feat: restore one-click quick site pause and 30m guard snooze
+- update: adopt unified Kubai line icons across popup and settings
+- update: refine light/dark palette, typography, and compact settings layout
+
 ## 1.1.5 [2026.08.12]
 
 - fix: constrain the popup viewport to prevent unused horizontal space
