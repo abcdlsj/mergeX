@@ -149,8 +149,8 @@ h1 {
   height: 8px;
   flex: 0 0 auto;
   margin-top: 6px;
-  background: var(--guard);
-  box-shadow: 0 0 0 3px var(--guard-bg);
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
   border-radius: 50%;
 }
 
@@ -174,8 +174,9 @@ h1 {
   align-items: center;
   padding: 5px 10px;
   border-radius: 999px;
-  background: var(--guard-bg);
-  color: var(--guard);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-2);
   font-family: var(--font-mono);
   font-size: 10.5px;
   font-weight: 600;
@@ -420,8 +421,9 @@ input[type='checkbox'] {
 
 .rule-state {
   padding: 3px 8px;
-  color: var(--guard);
-  background: var(--guard-bg);
+  color: var(--text-2);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
   border-radius: 999px;
   font-family: var(--font-mono);
   font-size: 10px;
@@ -434,6 +436,7 @@ input[type='checkbox'] {
 .rule-state.is-paused {
   color: var(--warn);
   background: var(--warn-soft);
+  border-color: var(--warn-border);
 }
 
 .rule-toggles {

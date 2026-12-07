@@ -34,7 +34,7 @@ const formatTime = (timestamp) =>
 
 const setBadge = async (text, failed = false) => {
   await chrome.action.setBadgeText({ text: String(text) })
-  await chrome.action.setBadgeBackgroundColor({ color: failed ? '#c13f35' : '#16a34a' })
+  await chrome.action.setBadgeBackgroundColor({ color: failed ? '#c13f35' : '#1d5cff' })
   setTimeout(() => chrome.action.setBadgeText({ text: '' }), 2400)
 }
 
@@ -353,7 +353,9 @@ const render = async () => {
 
     currentSiteSection.hidden = false
     currentSiteSection.classList.toggle('is-paused', isPaused)
-    document.getElementById('currentDomain').textContent = currentDomain
+    const domainEl = document.getElementById('currentDomain')
+    domainEl.textContent = currentDomain
+    domainEl.title = currentDomain
 
     queryCheckbox.checked = !!currentRule?.ignoreQuery
     hashCheckbox.checked = !!currentRule?.ignoreHash
@@ -378,7 +380,7 @@ const render = async () => {
     } else {
       pausedBannerEl.hidden = true
       siteActionsEl.innerHTML = `
-        <button class="mini-btn mono" type="button" data-site-action="snooze" title="Pause duplicate guard on ${currentDomain} for 30 minutes">30m</button>
+        <button class="mini-btn" type="button" data-site-action="snooze" title="Snooze duplicate guard on ${currentDomain} for 30 minutes">Snooze 30m</button>
         <button class="mini-btn" type="button" data-site-action="pause" title="Pause duplicate guard on ${currentDomain}">${icons.pause} Pause</button>
       `
     }
