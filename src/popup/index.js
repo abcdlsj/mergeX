@@ -1,16 +1,7 @@
 import './index.css'
+import { CHECK_SVG, mountKubaiIcons } from '../shared/icons.js'
 
 const SNOOZE_MS = 30 * 60 * 1000
-
-const icons = {
-  settings: `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06-2.2 2.2-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21h-3.4v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06-2.2-2.2.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3v-3.4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06 2.2-2.2.06.06a1.65 1.65 0 0 0 1.82.33H8.3a1.65 1.65 0 0 0 1-1.51V3h3.4v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06 2.2 2.2-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21v3.4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>`,
-  pause: `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>`,
-  sort: `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h12M4 12h9M4 17h6"/><path d="m17 15 3 3 3-3M20 6v12"/></svg>`,
-  domain: `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>`,
-  age: `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,
-  ungroup: `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="11" height="11" rx="2"/><path d="M9 15v2a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-4"/></svg>`,
-  check: `<svg width="9" height="9" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-}
 
 const getHostname = (url) => {
   try {
@@ -226,20 +217,25 @@ const render = async () => {
           <span class="brand-name">MergeX</span>
           <span class="window-meta" id="windowCount">Checking…</span>
         </div>
-        <button class="icon-button" id="settingsButton" type="button" aria-label="Open preferences" title="Preferences">${icons.settings}</button>
+        <button class="icon-button" id="settingsButton" type="button" data-kubai-trigger aria-label="Open preferences" title="Preferences">
+          <i class="ki" data-ki="settings" data-size="18" data-color="var(--icon-tone)"></i>
+        </button>
       </header>
 
-      <button class="primary-action" type="button" data-action="merge">
+      <button class="primary-action" type="button" data-action="merge" data-kubai-trigger>
         <span class="cta-text">
           <strong>Merge all windows</strong>
           <small>Bring tabs here &amp; remove duplicates</small>
         </span>
-        <span class="arrow" aria-hidden="true">↗</span>
+        <span class="arrow-badge" aria-hidden="true">
+          <i class="ki" data-ki="arrow-up-right" data-size="15" data-stroke="2"></i>
+        </span>
       </button>
 
       <section class="site-card" id="currentSiteSection" aria-label="Current site duplicate rules">
         <div class="site-top">
           <div class="site-host">
+            <span class="site-icon" id="siteIcon" aria-hidden="true"></span>
             <code class="host-code" id="currentDomain">—</code>
           </div>
           <div class="site-actions" id="siteActions"></div>
@@ -253,12 +249,12 @@ const render = async () => {
         <div class="rule-chips">
           <label class="chip" id="chipQuery">
             <input type="checkbox" class="sr-only" id="siteIgnoreQuery" />
-            <span class="chk" aria-hidden="true">${icons.check}</span>
+            <span class="ui-check" aria-hidden="true">${CHECK_SVG}</span>
             <span>Ignore <code>?query</code></span>
           </label>
           <label class="chip" id="chipHash">
             <input type="checkbox" class="sr-only" id="siteIgnoreHash" />
-            <span class="chk" aria-hidden="true">${icons.check}</span>
+            <span class="ui-check" aria-hidden="true">${CHECK_SVG}</span>
             <span>Ignore <code>#hash</code></span>
           </label>
         </div>
@@ -267,33 +263,38 @@ const render = async () => {
       <section class="tools" aria-label="Quick tidy">
         <p class="section-title">Quick tidy</p>
         <div class="tidy-grid">
-          <button class="tidy-tile" type="button" data-action="sort">
-            <span class="tidy-icon">${icons.sort}</span>
-            <span><strong>Sort tabs</strong><small>Order by site</small></span>
+          <button class="tidy-tile" type="button" data-action="sort" data-kubai-trigger>
+            <span class="tidy-icon"><i class="ki" data-ki="sort" data-size="19" data-color="var(--icon-tone)"></i></span>
+            <span class="tidy-copy"><strong>Sort tabs</strong><small>Order by site</small></span>
           </button>
-          <button class="tidy-tile" type="button" data-action="domain">
-            <span class="tidy-icon">${icons.domain}</span>
-            <span><strong>Group by site</strong><small>Same domain</small></span>
+          <button class="tidy-tile" type="button" data-action="domain" data-kubai-trigger>
+            <span class="tidy-icon"><i class="ki" data-ki="folder-open" data-size="19" data-color="var(--icon-tone)"></i></span>
+            <span class="tidy-copy"><strong>Group by site</strong><small>Same domain</small></span>
           </button>
-          <button class="tidy-tile" type="button" data-action="age">
-            <span class="tidy-icon">${icons.age}</span>
-            <span><strong>Set older aside</strong><small>Idle &gt; 24h</small></span>
+          <button class="tidy-tile" type="button" data-action="age" data-kubai-trigger>
+            <span class="tidy-icon"><i class="ki" data-ki="clock" data-size="19" data-color="var(--icon-tone)"></i></span>
+            <span class="tidy-copy"><strong>Set older aside</strong><small>Idle &gt; 24h</small></span>
           </button>
-          <button class="tidy-tile" type="button" data-action="ungroup">
-            <span class="tidy-icon">${icons.ungroup}</span>
-            <span><strong>Clear groups</strong><small>Flatten strip</small></span>
+          <button class="tidy-tile" type="button" data-action="ungroup" data-kubai-trigger>
+            <span class="tidy-icon"><i class="ki" data-ki="layers-x" data-size="19" data-color="var(--icon-tone)"></i></span>
+            <span class="tidy-copy"><strong>Clear groups</strong><small>Flatten strip</small></span>
           </button>
         </div>
       </section>
 
       <footer class="popup-footer">
-        <span>Auto-dedupe active</span>
+        <span class="footer-status">
+          <i class="ki" data-ki="shield-check" data-size="14" data-trigger="none" data-color="var(--icon-tone-muted)"></i>
+          <span>Auto-dedupe active</span>
+        </span>
         <span class="mono" id="guardStats"></span>
       </footer>
 
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
     </main>
   `
+
+  mountKubaiIcons(app)
 
   const toastEl = document.getElementById('toast')
   let toastTimer
@@ -324,6 +325,7 @@ const render = async () => {
   const activeTab = tabs.find((tab) => tab.active)
   const currentDomain = getRuleDomain(activeTab?.url)
   const currentSiteSection = document.getElementById('currentSiteSection')
+  const siteIconEl = document.getElementById('siteIcon')
   const siteActionsEl = document.getElementById('siteActions')
   const pausedBannerEl = document.getElementById('pausedBanner')
   const pausedTextEl = document.getElementById('pausedText')
@@ -352,6 +354,10 @@ const render = async () => {
     domainEl.textContent = currentDomain
     domainEl.title = currentDomain
 
+    siteIconEl.innerHTML = isPaused
+      ? `<i class="ki" data-ki="shield-alert" data-size="16" data-trigger="none" data-color="var(--warn-icon)"></i>`
+      : `<i class="ki" data-ki="globe" data-size="16" data-trigger="none" data-color="var(--icon-tone-muted)"></i>`
+
     queryCheckbox.checked = !!currentRule?.ignoreQuery
     hashCheckbox.checked = !!currentRule?.ignoreHash
     queryCheckbox.disabled = isPaused
@@ -371,14 +377,27 @@ const render = async () => {
         pausedTextEl.textContent = `Paused until ${formatTime(currentRule.disabledUntil)}`
         pausedTagEl.textContent = 'SNOOZED'
       }
-      siteActionsEl.innerHTML = `<button class="mini-btn resume" type="button" data-site-action="resume">Resume</button>`
+      siteActionsEl.innerHTML = `
+        <button class="mini-btn resume" type="button" data-site-action="resume" data-kubai-trigger>
+          <i class="ki" data-ki="play" data-size="11" data-stroke="2"></i>
+          <span>Resume</span>
+        </button>
+      `
     } else {
       pausedBannerEl.hidden = true
       siteActionsEl.innerHTML = `
-        <button class="mini-btn" type="button" data-site-action="snooze" title="Snooze duplicate guard on ${currentDomain} for 30 minutes">Snooze 30m</button>
-        <button class="mini-btn" type="button" data-site-action="pause" title="Pause duplicate guard on ${currentDomain}">${icons.pause} Pause</button>
+        <button class="mini-btn" type="button" data-site-action="snooze" data-kubai-trigger title="Snooze duplicate guard on ${currentDomain} for 30 minutes">
+          <i class="ki" data-ki="moon" data-size="11" data-stroke="2"></i>
+          <span>Snooze 30m</span>
+        </button>
+        <button class="mini-btn" type="button" data-site-action="pause" data-kubai-trigger title="Pause duplicate guard on ${currentDomain}">
+          <i class="ki" data-ki="pause" data-size="11" data-stroke="2"></i>
+          <span>Pause</span>
+        </button>
       `
     }
+
+    mountKubaiIcons(currentSiteSection)
   }
 
   syncSiteCard()

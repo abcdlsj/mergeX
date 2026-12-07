@@ -1,4 +1,5 @@
 import './index.css'
+import { CHECK_SVG, mountKubaiIcons } from '../shared/icons.js'
 
 const escapeHtml = (value = '') =>
   value
@@ -39,7 +40,10 @@ document.addEventListener('DOMContentLoaded', async () => {
             <span class="brand-sep" aria-hidden="true">/</span>
             <span class="brand-sub">Settings</span>
           </div>
-          <span class="guard-status">Auto-dedupe active</span>
+          <span class="guard-status">
+            <i class="ki" data-ki="shield-check" data-size="14" data-trigger="none" data-color="var(--icon-tone)"></i>
+            <span>Auto-dedupe active</span>
+          </span>
         </div>
         <p class="header-desc">Duplicate tabs redirect to the original tab across all windows. Add per-site exceptions below.</p>
       </header>
@@ -54,12 +58,26 @@ document.addEventListener('DOMContentLoaded', async () => {
           <div class="form-main">
             <label class="sr-only" for="domainInput">Website domain</label>
             <input class="domain-input" id="domainInput" autocomplete="off" spellcheck="false" placeholder="example.com or *.example.com" />
-            <button class="add-button" type="submit">Add rule</button>
+            <button class="add-button" type="submit" data-kubai-trigger>
+              <i class="ki" data-ki="plus" data-size="13" data-stroke="2.2"></i>
+              <span>Add rule</span>
+            </button>
           </div>
           <div class="field-error" id="domainError" aria-live="polite"></div>
           <div class="check-options">
-            <label><input type="checkbox" id="ignoreQuery" /><span>Ignore <code>?query</code></span></label>
-            <label><input type="checkbox" id="ignoreHash" /><span>Ignore <code>#hash</code></span></label>
+            <div class="check-group">
+              <label class="check-label">
+                <input type="checkbox" class="sr-only" id="ignoreQuery" />
+                <span class="ui-check" aria-hidden="true">${CHECK_SVG}</span>
+                <span>Ignore <code>?query</code></span>
+              </label>
+              <label class="check-label">
+                <input type="checkbox" class="sr-only" id="ignoreHash" />
+                <span class="ui-check" aria-hidden="true">${CHECK_SVG}</span>
+                <span>Ignore <code>#hash</code></span>
+              </label>
+            </div>
+            <span class="form-hint">Wildcards supported</span>
           </div>
         </form>
 
@@ -68,6 +86,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
     </main>
   `
+
+  mountKubaiIcons(app)
 
   let rules = await getRules()
   const list = document.getElementById('ruleList')
@@ -97,25 +117,44 @@ document.addEventListener('DOMContentLoaded', async () => {
           : snoozed
             ? `<span class="rule-state">Until ${new Date(rule.disabledUntil).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>`
             : ''
+        const leadIcon = isPaused
+          ? `<i class="ki" data-ki="shield-alert" data-size="16" data-trigger="none" data-color="var(--warn-icon)"></i>`
+          : `<i class="ki" data-ki="globe" data-size="16" data-trigger="none" data-color="var(--icon-tone-muted)"></i>`
         return `
         <article class="rule-item ${isPaused ? 'is-paused' : ''}" data-index="${index}">
           <div class="rule-main">
+            ${leadIcon}
             <code class="rule-domain" title="${escapeHtml(rule.domain)}">${escapeHtml(rule.domain)}</code>
             ${stateTag}
           </div>
           <div class="rule-controls">
             <div class="rule-toggles">
-              <label title="Ignore ?query parameters"><input type="checkbox" data-field="ignoreQuery" ${rule.ignoreQuery ? 'checked' : ''} /> ?query</label>
-              <label title="Ignore #hash anchors"><input type="checkbox" data-field="ignoreHash" ${rule.ignoreHash ? 'checked' : ''} /> #hash</label>
+              <label class="rule-toggle" title="Ignore ?query parameters">
+                <input type="checkbox" class="sr-only" data-field="ignoreQuery" ${rule.ignoreQuery ? 'checked' : ''} />
+                <span class="ui-check" aria-hidden="true">${CHECK_SVG}</span>
+                <span>?query</span>
+              </label>
+              <label class="rule-toggle" title="Ignore #hash anchors">
+                <input type="checkbox" class="sr-only" data-field="ignoreHash" ${rule.ignoreHash ? 'checked' : ''} />
+                <span class="ui-check" aria-hidden="true">${CHECK_SVG}</span>
+                <span>#hash</span>
+              </label>
             </div>
             <div class="rule-actions">
-              <button type="button" class="${isPaused ? 'is-resume' : ''}" data-action="pause">${isPaused ? 'Resume' : 'Pause'}</button>
-              <button class="remove" type="button" data-action="remove" aria-label="Remove ${escapeHtml(rule.domain)}">Remove</button>
+              <button type="button" class="pause-btn ${isPaused ? 'is-resume' : ''}" data-action="pause" data-kubai-trigger>
+                <i class="ki" data-ki="${isPaused ? 'play' : 'pause'}" data-size="11" data-stroke="2"></i>
+                <span>${isPaused ? 'Resume' : 'Pause'}</span>
+              </button>
+              <button class="remove" type="button" data-action="remove" data-kubai-trigger aria-label="Remove ${escapeHtml(rule.domain)}" title="Remove ${escapeHtml(rule.domain)}">
+                <i class="ki" data-ki="trash" data-size="13" data-stroke="1.9"></i>
+              </button>
             </div>
           </div>
         </article>`
       })
       .join('')
+
+    mountKubaiIcons(list)
   }
 
   renderRules()
