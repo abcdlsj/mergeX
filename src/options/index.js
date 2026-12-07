@@ -47,7 +47,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         <div class="section-body">
           <div class="status-card">
             <div class="status-main">
-              <span class="status-dot" aria-hidden="true"></span>
               <div>
                 <strong>Active in every window</strong>
                 <p>Opening an address that already exists takes you back to the original tab.</p>

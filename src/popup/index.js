@@ -231,7 +231,6 @@ const render = async () => {
           <p class="window-count" id="windowCount">Checking…</p>
         </div>
         <div class="guard-pill" id="guardPill" title="Automatic duplicate protection is active">
-          <span class="dot" aria-hidden="true"></span>
           <span id="guardStats">Guard on</span>
         </div>
       </section>
@@ -247,7 +246,6 @@ const render = async () => {
       <section class="site-card" id="currentSiteSection" aria-label="Current site duplicate rules">
         <div class="site-top">
           <div class="site-host">
-            <span class="site-dot" aria-hidden="true"></span>
             <code class="host-code" id="currentDomain">—</code>
           </div>
           <div class="site-actions" id="siteActions"></div>

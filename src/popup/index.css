@@ -111,7 +111,6 @@ button {
 .guard-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
   padding: 5px 10px;
   border-radius: 999px;
   background: var(--surface);
@@ -122,14 +121,6 @@ button {
   color: var(--text-2);
   white-space: nowrap;
   flex-shrink: 0;
-}
-
-.guard-pill .dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 /* Primary CTA */
@@ -220,20 +211,7 @@ button {
 .site-host {
   display: flex;
   align-items: center;
-  gap: 7px;
   min-width: 0;
-}
-
-.site-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-  flex-shrink: 0;
-}
-
-.site-card.is-paused .site-dot {
-  background: var(--warn);
 }
 
 .host-code {
