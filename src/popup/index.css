@@ -137,10 +137,10 @@ button {
   height: 54px;
   border-radius: 13px;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  padding: 0 14px;
+  padding: 0 16px;
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 12px;
   color: #ffffff;
   text-align: left;
   background: var(--cta-bg);
@@ -159,16 +159,6 @@ button {
 
 .primary-action:active {
   transform: translateY(0);
-}
-
-.primary-icon {
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.16);
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
 }
 
 .cta-text {
@@ -508,7 +498,7 @@ button:disabled {
 }
 
 .is-busy .icon,
-.is-busy .primary-icon {
+.is-busy .arrow {
   animation: blink 650ms ease-in-out infinite alternate;
 }
 

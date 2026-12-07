@@ -4,7 +4,6 @@ const SNOOZE_MS = 30 * 60 * 1000
 
 const icons = {
   settings: `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06-2.2 2.2-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21h-3.4v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06-2.2-2.2.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3v-3.4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06 2.2-2.2.06.06a1.65 1.65 0 0 0 1.82.33H8.3a1.65 1.65 0 0 0 1-1.51V3h3.4v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06 2.2 2.2-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21v3.4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>`,
-  merge: `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v3a5 5 0 0 0 5 5h7"/><path d="m16 9 3 3-3 3"/><path d="M7 20v-3a5 5 0 0 1 5-5"/></svg>`,
   pause: `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>`,
   sort: `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h12M4 12h9M4 17h6"/><path d="m17 15 3 3 3-3M20 6v12"/></svg>`,
   domain: `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>`,
@@ -238,7 +237,6 @@ const render = async () => {
       </section>
 
       <button class="primary-action" type="button" data-action="merge">
-        <span class="primary-icon">${icons.merge}</span>
         <span class="cta-text">
           <strong>Merge all windows</strong>
           <small>Bring tabs here &amp; remove duplicates</small>
