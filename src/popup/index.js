@@ -218,7 +218,7 @@ const render = async () => {
           <span class="window-meta" id="windowCount">Checking…</span>
         </div>
         <button class="icon-button" id="settingsButton" type="button" data-kubai-trigger aria-label="Open preferences" title="Preferences">
-          <i class="ki" data-ki="settings" data-size="18" data-color="var(--icon-tone)"></i>
+          <i class="ki" data-ki="settings" data-size="16" data-color="var(--icon-tone)"></i>
         </button>
       </header>
 
@@ -264,19 +264,19 @@ const render = async () => {
         <p class="section-title">Quick tidy</p>
         <div class="tidy-grid">
           <button class="tidy-tile" type="button" data-action="sort" data-kubai-trigger>
-            <span class="tidy-icon"><i class="ki" data-ki="sort" data-size="19" data-color="var(--icon-tone)"></i></span>
+            <span class="tidy-icon"><i class="ki" data-ki="sort" data-size="16" data-color="var(--icon-tone)"></i></span>
             <span class="tidy-copy"><strong>Sort tabs</strong><small>Order by site</small></span>
           </button>
           <button class="tidy-tile" type="button" data-action="domain" data-kubai-trigger>
-            <span class="tidy-icon"><i class="ki" data-ki="folder-open" data-size="19" data-color="var(--icon-tone)"></i></span>
+            <span class="tidy-icon"><i class="ki" data-ki="folder-open" data-size="16" data-color="var(--icon-tone)"></i></span>
             <span class="tidy-copy"><strong>Group by site</strong><small>Same domain</small></span>
           </button>
           <button class="tidy-tile" type="button" data-action="age" data-kubai-trigger>
-            <span class="tidy-icon"><i class="ki" data-ki="clock" data-size="19" data-color="var(--icon-tone)"></i></span>
+            <span class="tidy-icon"><i class="ki" data-ki="clock" data-size="16" data-color="var(--icon-tone)"></i></span>
             <span class="tidy-copy"><strong>Set older aside</strong><small>Idle &gt; 24h</small></span>
           </button>
           <button class="tidy-tile" type="button" data-action="ungroup" data-kubai-trigger>
-            <span class="tidy-icon"><i class="ki" data-ki="layers-x" data-size="19" data-color="var(--icon-tone)"></i></span>
+            <span class="tidy-icon"><i class="ki" data-ki="ungroup" data-size="16" data-color="var(--icon-tone)"></i></span>
             <span class="tidy-copy"><strong>Clear groups</strong><small>Flatten strip</small></span>
           </button>
         </div>
