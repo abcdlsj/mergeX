@@ -14,76 +14,67 @@
   src: url('/fonts/geist-mono-latin.woff2') format('woff2');
 }
 
-@font-face {
-  font-family: 'Space Grotesk';
-  font-style: normal;
-  font-weight: 500 700;
-  font-display: swap;
-  src: url('/fonts/space-grotesk-latin.woff2') format('woff2');
-}
-
 :root {
   color-scheme: light dark;
-  --bg: #f6f6f2;
+  --bg: #f5f5f7;
   --surface: #ffffff;
-  --surface-2: #efefea;
-  --surface-hover: #eaeae4;
-  --border: rgba(20, 20, 19, 0.09);
-  --border-strong: rgba(20, 20, 19, 0.16);
-  --text: #141413;
-  --text-2: #5c5c56;
-  --text-3: #8c8c85;
-  --accent: #1d5cff;
-  --accent-hover: #154de0;
-  --accent-soft: rgba(29, 92, 255, 0.09);
-  --accent-border: rgba(29, 92, 255, 0.34);
+  --surface-2: #f0f0f3;
+  --surface-hover: #e8e8ed;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.14);
+  --text: #141416;
+  --text-2: #5e5e66;
+  --text-3: #8c8c96;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: rgba(37, 99, 235, 0.08);
+  --accent-border: rgba(37, 99, 235, 0.28);
+  --primary-bg: #18181b;
+  --primary-bg-hover: #27272a;
+  --primary-text: #ffffff;
+  --primary-sub: rgba(255, 255, 255, 0.68);
   --warn: #b45309;
-  --warn-bg: #fff7eb;
-  --warn-border: rgba(217, 119, 6, 0.35);
-  --warn-soft: rgba(217, 119, 6, 0.1);
-  --danger: #c13f35;
-  --danger-soft: rgba(193, 63, 53, 0.1);
-  --focus: rgba(29, 92, 255, 0.28);
-  --cta-bg: linear-gradient(180deg, #2764ff 0%, #1752eb 100%);
-  --cta-bg-hover: linear-gradient(180deg, #2f6bff 0%, #1449d6 100%);
-  --cta-shadow: 0 6px 16px rgba(29, 92, 255, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.24);
-  --resume-bg: #141413;
-  --resume-text: #ffffff;
-  --radius-sm: 7px;
-  --radius-md: 12px;
-  --radius-lg: 14px;
-  --font-display: 'Space Grotesk', 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+  --warn-bg: #fffbeb;
+  --warn-border: rgba(217, 119, 6, 0.28);
+  --warn-soft: rgba(217, 119, 6, 0.09);
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.09);
+  --focus: rgba(37, 99, 235, 0.3);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
   --font-ui: 'Geist', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', sans-serif;
   --font-mono: 'Geist Mono', 'SFMono-Regular', Consolas, monospace;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #121211;
-    --surface: #1b1b19;
-    --surface-2: #242421;
-    --surface-hover: #2c2c28;
-    --border: rgba(255, 255, 255, 0.09);
-    --border-strong: rgba(255, 255, 255, 0.16);
-    --text: #f5f5f2;
-    --text-2: #a0a098;
-    --text-3: #6c6c66;
-    --accent: #3b6bff;
-    --accent-hover: #5380ff;
-    --accent-soft: rgba(59, 107, 255, 0.16);
-    --accent-border: rgba(59, 107, 255, 0.45);
+    --bg: #121214;
+    --surface: #1b1b1e;
+    --surface-2: #242428;
+    --surface-hover: #2c2c31;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.15);
+    --text: #f4f4f6;
+    --text-2: #9d9da6;
+    --text-3: #6c6c75;
+    --accent: #4c82fb;
+    --accent-hover: #6494ff;
+    --accent-soft: rgba(76, 130, 251, 0.14);
+    --accent-border: rgba(76, 130, 251, 0.38);
+    --primary-bg: #f4f4f6;
+    --primary-bg-hover: #e4e4e8;
+    --primary-text: #121214;
+    --primary-sub: rgba(18, 18, 20, 0.62);
     --warn: #f59e0b;
-    --warn-bg: rgba(245, 158, 11, 0.11);
-    --warn-border: rgba(245, 158, 11, 0.36);
-    --warn-soft: rgba(245, 158, 11, 0.14);
-    --danger: #f0786e;
-    --danger-soft: rgba(240, 120, 110, 0.14);
-    --focus: rgba(59, 107, 255, 0.34);
-    --cta-bg: linear-gradient(180deg, #2b5ff0 0%, #204ed6 100%);
-    --cta-bg-hover: linear-gradient(180deg, #3568f5 0%, #2555e0 100%);
-    --cta-shadow: 0 8px 20px rgba(20, 62, 195, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-    --resume-bg: #f5f5f2;
-    --resume-text: #141413;
+    --warn-bg: rgba(245, 158, 11, 0.09);
+    --warn-border: rgba(245, 158, 11, 0.3);
+    --warn-soft: rgba(245, 158, 11, 0.12);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.12);
+    --focus: rgba(76, 130, 251, 0.36);
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
   }
 }
 
@@ -105,6 +96,8 @@ body {
   margin: 0;
   color: var(--text);
   background: var(--bg);
+  font-size: 13px;
+  line-height: 1.4;
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
 }
@@ -117,18 +110,18 @@ input {
 button:focus-visible,
 input:focus-visible {
   outline: 2px solid var(--focus);
-  outline-offset: 2px;
+  outline-offset: 1px;
 }
 
 .icon {
-  width: 15px;
-  height: 15px;
+  width: 14px;
+  height: 14px;
   display: block;
   fill: none;
   stroke: currentColor;
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-width: 1.8;
+  stroke-width: 1.75;
 }
 
 .sr-only {

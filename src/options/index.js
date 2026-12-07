@@ -30,55 +30,40 @@ const saveRules = (rules) => chrome.storage.sync.set({ siteSettings: rules })
 document.addEventListener('DOMContentLoaded', async () => {
   const app = document.getElementById('app')
   app.innerHTML = `
-    <header class="app-header">
-      <div class="brand"><img src="/icons/logo.svg" alt="" /><strong>MergeX</strong><span>Preferences</span></div>
-      <span class="build-label">Tab Utility</span>
-    </header>
-
     <main class="settings-shell">
-      <header class="page-heading">
-        <p class="kicker">Settings</p>
-        <h1>Preferences</h1>
-        <p>Duplicate tabs are handled automatically. Add per-site rules below when a website needs custom matching or temporary exclusion.</p>
+      <header class="page-header">
+        <div class="header-row">
+          <div class="brand">
+            <img src="/icons/logo.svg" alt="" />
+            <h1>MergeX</h1>
+            <span class="brand-sep" aria-hidden="true">/</span>
+            <span class="brand-sub">Settings</span>
+          </div>
+          <span class="guard-status">Auto-dedupe active</span>
+        </div>
+        <p class="header-desc">Duplicate tabs redirect to the original tab across all windows. Add per-site exceptions below.</p>
       </header>
 
-      <section class="setting-section">
-        <header class="section-label"><span>01</span><h2>Protection</h2></header>
-        <div class="section-body">
-          <div class="status-card">
-            <div class="status-main">
-              <div>
-                <strong>Active in every window</strong>
-                <p>Opening an address that already exists takes you back to the original tab.</p>
-              </div>
-            </div>
-            <span class="guard-badge">AUTOMATIC</span>
-          </div>
+      <section class="rules-section" aria-label="Site rules">
+        <div class="section-bar">
+          <h2>Site rules</h2>
+          <span id="ruleCount" class="rule-count"></span>
         </div>
-      </section>
 
-      <section class="setting-section">
-        <header class="section-label"><span>02</span><h2>Site rules</h2></header>
-        <div class="section-body rules-section">
-          <div class="section-intro">
-            <p>Add an exception when a site treats query parameters or anchors as the same page, or pause duplicate protection on specific domains.</p>
-            <span id="ruleCount" class="rule-count"></span>
-          </div>
-
-          <form class="rule-form" id="ruleForm" novalidate>
-            <label class="domain-field" for="domainInput"><span>Website</span>
-              <input id="domainInput" autocomplete="off" spellcheck="false" placeholder="example.com or *.example.com" />
-              <span class="field-error" id="domainError" aria-live="polite"></span>
-            </label>
+        <form class="rule-form" id="ruleForm" novalidate>
+          <div class="form-main">
+            <label class="sr-only" for="domainInput">Website domain</label>
+            <input class="domain-input" id="domainInput" autocomplete="off" spellcheck="false" placeholder="example.com or *.example.com" />
             <button class="add-button" type="submit">Add rule</button>
-            <div class="check-options">
-              <label><input type="checkbox" id="ignoreQuery" /><span><strong>Ignore parameters</strong><small>?utm_source, ?ref, and similar</small></span></label>
-              <label><input type="checkbox" id="ignoreHash" /><span><strong>Ignore anchors</strong><small>#comments, #section, and similar</small></span></label>
-            </div>
-          </form>
+          </div>
+          <div class="field-error" id="domainError" aria-live="polite"></div>
+          <div class="check-options">
+            <label><input type="checkbox" id="ignoreQuery" /><span>Ignore <code>?query</code></span></label>
+            <label><input type="checkbox" id="ignoreHash" /><span>Ignore <code>#hash</code></span></label>
+          </div>
+        </form>
 
-          <div class="rule-list" id="ruleList"></div>
-        </div>
+        <div class="rule-list" id="ruleList"></div>
       </section>
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
     </main>
@@ -100,30 +85,33 @@ document.addEventListener('DOMContentLoaded', async () => {
   const renderRules = () => {
     count.textContent = `${rules.length} ${rules.length === 1 ? 'rule' : 'rules'}`
     if (!rules.length) {
-      list.innerHTML = `<div class="empty-state"><span>00</span><div><strong>No exceptions yet</strong><p>The default duplicate protection fits most websites.</p></div></div>`
+      list.innerHTML = `<div class="empty-state">No site rules yet — default duplicate matching applies everywhere.</div>`
       return
     }
     list.innerHTML = rules
       .map((rule, index) => {
         const snoozed = typeof rule.disabledUntil === 'number' && rule.disabledUntil > Date.now()
         const isPaused = !!rule.disabled || snoozed
-        const state = rule.disabled
-          ? 'Paused'
+        const stateTag = rule.disabled
+          ? '<span class="rule-state">Paused</span>'
           : snoozed
-            ? `Paused until ${new Date(rule.disabledUntil).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`
-            : 'Active'
+            ? `<span class="rule-state">Until ${new Date(rule.disabledUntil).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>`
+            : ''
         return `
         <article class="rule-item ${isPaused ? 'is-paused' : ''}" data-index="${index}">
           <div class="rule-main">
-            <div class="rule-title"><code>${escapeHtml(rule.domain)}</code><span class="rule-state ${isPaused ? 'is-paused' : ''}">${state}</span></div>
-            <div class="rule-toggles">
-              <label><input type="checkbox" data-field="ignoreQuery" ${rule.ignoreQuery ? 'checked' : ''} /> Ignore parameters</label>
-              <label><input type="checkbox" data-field="ignoreHash" ${rule.ignoreHash ? 'checked' : ''} /> Ignore anchors</label>
-            </div>
+            <code class="rule-domain" title="${escapeHtml(rule.domain)}">${escapeHtml(rule.domain)}</code>
+            ${stateTag}
           </div>
-          <div class="rule-actions">
-            <button type="button" class="${isPaused ? 'is-resume' : ''}" data-action="pause">${isPaused ? 'Resume' : 'Pause'}</button>
-            <button class="remove" type="button" data-action="remove" aria-label="Remove ${escapeHtml(rule.domain)}">Remove</button>
+          <div class="rule-controls">
+            <div class="rule-toggles">
+              <label title="Ignore ?query parameters"><input type="checkbox" data-field="ignoreQuery" ${rule.ignoreQuery ? 'checked' : ''} /> ?query</label>
+              <label title="Ignore #hash anchors"><input type="checkbox" data-field="ignoreHash" ${rule.ignoreHash ? 'checked' : ''} /> #hash</label>
+            </div>
+            <div class="rule-actions">
+              <button type="button" class="${isPaused ? 'is-resume' : ''}" data-action="pause">${isPaused ? 'Resume' : 'Pause'}</button>
+              <button class="remove" type="button" data-action="remove" aria-label="Remove ${escapeHtml(rule.domain)}">Remove</button>
+            </div>
           </div>
         </article>`
       })

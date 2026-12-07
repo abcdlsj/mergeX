@@ -211,8 +211,8 @@ const renderWindowCount = (el, tabs) => {
     tabs.map((tab) => tab.groupId).filter((id) => id !== chrome.tabs.TAB_ID_NONE),
   )
   const tabLabel = `${tabs.length} tab${tabs.length === 1 ? '' : 's'}`
-  el.innerHTML = groups.size
-    ? `${tabLabel} <span>· ${groups.size} group${groups.size === 1 ? '' : 's'}</span>`
+  el.textContent = groups.size
+    ? `${tabLabel} · ${groups.size} group${groups.size === 1 ? '' : 's'}`
     : tabLabel
 }
 
@@ -221,19 +221,13 @@ const render = async () => {
   app.innerHTML = `
     <main class="popup-shell">
       <header class="topbar">
-        <div class="brand"><img src="/icons/logo.svg" alt="" /><span>MergeX</span></div>
+        <div class="brand">
+          <img src="/icons/logo.svg" alt="" />
+          <span class="brand-name">MergeX</span>
+          <span class="window-meta" id="windowCount">Checking…</span>
+        </div>
         <button class="icon-button" id="settingsButton" type="button" aria-label="Open preferences" title="Preferences">${icons.settings}</button>
       </header>
-
-      <section class="overview">
-        <div>
-          <p class="kicker">Current Window</p>
-          <p class="window-count" id="windowCount">Checking…</p>
-        </div>
-        <div class="guard-pill" id="guardPill" title="Automatic duplicate protection is active">
-          <span id="guardStats">Guard on</span>
-        </div>
-      </section>
 
       <button class="primary-action" type="button" data-action="merge">
         <span class="cta-text">
@@ -265,34 +259,37 @@ const render = async () => {
           <label class="chip" id="chipHash">
             <input type="checkbox" class="sr-only" id="siteIgnoreHash" />
             <span class="chk" aria-hidden="true">${icons.check}</span>
-            <span>Ignore <code>#anchor</code></span>
+            <span>Ignore <code>#hash</code></span>
           </label>
         </div>
       </section>
 
       <section class="tools" aria-label="Quick tidy">
-        <div class="section-head">
-          <p class="kicker">Quick Tidy</p>
-        </div>
+        <p class="section-title">Quick tidy</p>
         <div class="tidy-grid">
           <button class="tidy-tile" type="button" data-action="sort">
-            <div class="tidy-top">${icons.sort}<span class="tidy-idx">01</span></div>
-            <div><strong>Sort tabs</strong><small>Order by website</small></div>
+            <span class="tidy-icon">${icons.sort}</span>
+            <span><strong>Sort tabs</strong><small>Order by site</small></span>
           </button>
           <button class="tidy-tile" type="button" data-action="domain">
-            <div class="tidy-top">${icons.domain}<span class="tidy-idx">02</span></div>
-            <div><strong>Group by site</strong><small>Cluster same domain</small></div>
+            <span class="tidy-icon">${icons.domain}</span>
+            <span><strong>Group by site</strong><small>Same domain</small></span>
           </button>
           <button class="tidy-tile" type="button" data-action="age">
-            <div class="tidy-top">${icons.age}<span class="tidy-idx">03</span></div>
-            <div><strong>Set older aside</strong><small>Collapse idle &gt; 24h</small></div>
+            <span class="tidy-icon">${icons.age}</span>
+            <span><strong>Set older aside</strong><small>Idle &gt; 24h</small></span>
           </button>
           <button class="tidy-tile" type="button" data-action="ungroup">
-            <div class="tidy-top">${icons.ungroup}<span class="tidy-idx">04</span></div>
-            <div><strong>Clear groups</strong><small>Flatten tab strip</small></div>
+            <span class="tidy-icon">${icons.ungroup}</span>
+            <span><strong>Clear groups</strong><small>Flatten strip</small></span>
           </button>
         </div>
       </section>
+
+      <footer class="popup-footer">
+        <span>Auto-dedupe active</span>
+        <span class="mono" id="guardStats"></span>
+      </footer>
 
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
     </main>
