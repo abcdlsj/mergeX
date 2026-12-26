@@ -407,7 +407,15 @@ const render = async () => {
 
   syncSiteCard()
 
-  const updateCurrentSiteRule = async (mutator, feedbackMessage) => {
+  // Queue writes so a second click reads the first click's result instead of
+  // the same stale rule list, which would drop one of the two changes.
+  let ruleWrites = Promise.resolve()
+  const updateCurrentSiteRule = (mutator, feedbackMessage) => {
+    ruleWrites = ruleWrites.then(() => writeCurrentSiteRule(mutator, feedbackMessage))
+    return ruleWrites
+  }
+
+  const writeCurrentSiteRule = async (mutator, feedbackMessage) => {
     if (!currentDomain) return
     try {
       const { siteSettings: latest = [] } = await chrome.storage.sync.get('siteSettings')

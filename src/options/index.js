@@ -26,7 +26,7 @@ const getRules = async () => {
   return Array.isArray(siteSettings) ? siteSettings : []
 }
 
-const saveRules = (rules) => chrome.storage.sync.set({ siteSettings: rules })
+const saveRulesToStorage = (rules) => chrome.storage.sync.set({ siteSettings: rules })
 
 document.addEventListener('DOMContentLoaded', async () => {
   const app = document.getElementById('app')
@@ -159,9 +159,33 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   renderRules()
 
+  // Each save fires onChanged later. With two quick toggles the first echo
+  // arrives after the second click and would re-render the list without it,
+  // so the checkbox flicks back. Skip echoes of our own writes and only
+  // re-render for changes made elsewhere (popup, another tab, sync).
+  const ownWrites = []
+  const saveRules = async (next) => {
+    const json = JSON.stringify(next)
+    ownWrites.push(json)
+    try {
+      await saveRulesToStorage(next)
+    } catch (error) {
+      const i = ownWrites.lastIndexOf(json)
+      if (i !== -1) ownWrites.splice(i, 1)
+      throw error
+    }
+  }
+
   chrome.storage.onChanged?.addListener((changes, areaName) => {
     if (areaName === 'sync' && changes.siteSettings) {
-      rules = Array.isArray(changes.siteSettings.newValue) ? changes.siteSettings.newValue : []
+      const next = Array.isArray(changes.siteSettings.newValue) ? changes.siteSettings.newValue : []
+      const i = ownWrites.indexOf(JSON.stringify(next))
+      if (i !== -1) {
+        ownWrites.splice(0, i + 1)
+        return
+      }
+      ownWrites.length = 0
+      rules = next
       renderRules()
     }
   })
